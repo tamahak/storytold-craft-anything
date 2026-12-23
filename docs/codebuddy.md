@@ -158,6 +158,14 @@ ran the versioned `codebuddy.exe` and pointed `CODEBUDDY_CODE_GIT_BASH_PATH` at 
 The 2.191.1 checks ran on macOS, and the 2.191.3 checks in a Linux container and on Windows. Craft
 Anything's own detection and first turn on Windows are still open in the roadmap.
 
+A whole local build ran on 2026-11-25 on CodeBuddy CLI 2.185.0 (macOS): a Rust rebuild of a small
+Python guessing game wrote `app/`, built with `cargo build --release`, passed 4 of the 5 checks
+(build, screenshot, self-test and credits; the mechanics comparison stays unverified), and the
+program runs. Two earlier attempts had ended after two turns that wrote nothing: the project's
+approval for the builder's own tools (`other_tools`, the kind with no rule of its own) was refused
+in Auto mode, so its `Running` calls were refused; allowing that kind let it write. That build was
+run on 2.185.0, before the 2.191.x checks above; it was not repeated on 2.191.x.
+
 Unit tests cover the argument refusal, the access modes (including the outright denial of writes
 and commands in the read-only ones), the session config queue, the model catalogue and its
 fallback, the wrapper unwrapping and translation, and the grants table.
