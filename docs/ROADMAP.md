@@ -1561,10 +1561,11 @@ Owner: open · Status: in progress
       and Windows, signed in: both config ids, a live catalogue validation, `default` sending a
       permission request, MCP tools listed over the session, and the read-only `--disallowedTools`
       denial refusing `Write` and `Bash` despite project `allow` rules. A whole local build ran on
-      2026-11-25 on CodeBuddy 2.185.0 (macOS): it wrote `app/`, built with `cargo build --release`,
-      passed 4 of 5 checks (the mechanics comparison stays unverified), and the program runs. It runs
-      on this computer only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host`
-      set is refused.
+      2026-12-23 on CodeBuddy 2.191.3 (macOS): it wrote `app/`, built with `cargo build --release`,
+      passed 4 of 5 checks (the mechanics comparison stays unverified), 3 of 3 claims held, and the
+      program runs. The first attempt stopped because Auto mode refuses the builder's own tools with
+      no approval rule (`other_tools`); allowing that kind let it write. It runs on this computer
+      only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is refused.
       The ACP-over-ssh path is in place but switched off (`acp_over_ssh()`) until a remote build can
       be checked (below). See [CodeBuddy](codebuddy.md).
   - [ ] Live-check CodeBuddy's detection and a first turn on Windows through Craft Anything: the CLI

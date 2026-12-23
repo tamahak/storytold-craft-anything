@@ -970,14 +970,16 @@ screen reader test was made.
   2.191.3 on Linux and Windows, signed in: both config ids, a live catalogue validation, `default`
   sending a permission request, MCP tools listed over the session, and the read-only
   `--disallowedTools` denial refusing `Write` and `Bash` despite project `allow` rules. A whole
-  local build ran on 2026-11-25 on CodeBuddy 2.185.0 (macOS): a Rust rebuild of a small Python
+  local build ran on 2026-12-23 on CodeBuddy 2.191.3 (macOS): a Rust rebuild of a small Python
   guessing game wrote `app/`, built with `cargo build --release`, passed 4 of the 5 checks (build,
-  screenshot, self-test and credits; the mechanics comparison stays unverified), and the program
-  runs. It runs on this computer only: Detect doesn't offer it on an SSH host, and a backend with
-  `ssh_host` set is refused; the ACP-over-ssh path is in place but switched off until a remote build can be checked
-  (the stall check watches this computer's `app/`, which stays empty while a builder writes on the
-  host, so a working remote build stops as unchanged; open roadmap line). Craft Anything's own
-  detection and start on Windows are still open. See [codebuddy.md](codebuddy.md).
+  screenshot, self-test and credits; the mechanics comparison stays unverified), 3 of 3 claims held,
+  and the program runs. The first attempt stopped because Auto mode refuses the builder's own tools
+  with no approval rule (`other_tools`); allowing that kind let it write. It runs on this computer
+  only: Detect doesn't offer it on an SSH host, and a backend with `ssh_host` set is refused; the
+  ACP-over-ssh path is in place but switched off until a remote build can be checked (the stall
+  check watches this computer's `app/`, which stays empty while a builder writes on the host, so a
+  working remote build stops as unchanged; open roadmap line). Craft Anything's own detection and
+  start on Windows are still open. See [codebuddy.md](codebuddy.md).
 - Maki (`maki -p`, or over ACP with `acp = true`) is offered when adding a coding agent and found by
   Detect. Over ACP it asks us before commands, our own tools and writes outside its working folder;
   writes inside that folder (a build's project folder, our own records included) and every read
